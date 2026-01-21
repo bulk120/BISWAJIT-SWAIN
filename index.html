@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biswajit Swain | Automotive Parts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a.active {
+            color: var(--accent);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+            bottom: -5px;
+            left: 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 58, 95, 0.85), rgba(26, 58, 95, 0.9)), url('https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #21867a;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            background-color: rgba(42, 157, 143, 0.1);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .service-icon i {
+            font-size: 30px;
+            color: var(--accent);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            background-color: rgba(42, 157, 143, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            color: var(--accent);
+            font-size: 20px;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+            padding-right: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-column p, .footer-column a {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            background-color: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        /* Page Content Styles */
+        .page-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-top: 30px;
+        }
+
+        .page-content h1 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .page-content h2 {
+            color: var(--primary);
+            margin: 25px 0 15px;
+        }
+
+        .page-content h3 {
+            color: var(--dark);
+            margin: 20px 0 10px;
+        }
+
+        .page-content p {
+            margin-bottom: 15px;
+        }
+
+        .page-content ul, .page-content ol {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        .page-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            nav li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <span>Auto</span>Parts
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#" class="active" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                    <li><a href="#" data-page="services">Services</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                    <li><a href="#" data-page="privacy">Privacy Policy</a></li>
+                    <li><a href="#" data-page="terms">Terms</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page Content -->
+    <section id="home-page" class="page-section">
+        <div class="hero">
+            <div class="container">
+                <h1>Quality Automotive Parts & Solutions</h1>
+                <p>Providing reliable, high-quality automotive parts and services for all vehicle types. With a commitment to excellence and customer satisfaction.</p>
+                <a href="#contact" class="btn" data-page="contact">Contact Us</a>
+                <a href="#services" class="btn btn-secondary" data-page="services">Our Services</a>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="section-title">
+                <h2>Welcome to AutoParts</h2>
+                <p>Your trusted partner for all automotive parts needs. We specialize in providing high-quality components for various vehicle makes and models.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>About Biswajit Swain</h3>
+                    <p>With years of experience in the automotive industry, Biswajit Swain has established a reputation for providing reliable, high-quality automotive parts and solutions. Our business is built on trust, quality, and customer satisfaction.</p>
+                    <p>We understand the importance of reliable vehicle components for both personal and commercial vehicles. That's why we source only the best parts and provide expert advice to ensure your vehicle runs smoothly and safely.</p>
+                    <p>Our Udyam Registration (UDYAM-MH-19-0408912) certifies our commitment to quality standards and business excellence in the automotive parts industry.</p>
+                    <a href="#" class="btn" data-page="about">Learn More</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Automotive Parts">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page Content (Hidden by default) -->
+    <section id="about-page" class="page-section" style="display: none;">
+        <div class="container">
+            <div class="page-content">
+                <h1>About Us</h1>
+                <p>Welcome to our automotive parts business, owned and operated by Biswajit Swain. We are a registered enterprise dedicated to providing high-quality automotive components and solutions to our valued customers.</p>
+                
+                <h2>Our Business</h2>
+                <p>We specialize in supplying a wide range of automotive parts for various vehicle makes and models. Our inventory includes engine components, braking systems, suspension parts, electrical components, and much more.</p>
+                
+                <h2>Business Registration</h2>
+                <p>Our enterprise is officially registered with the Government of India under the Udyam Registration scheme:</p>
+                <ul>
+                    <li><strong>Udyam Registration Number:</strong> UDYAM-MH-19-0408912</li>
+                    <li><strong>Enterprise Name:</strong> AutoParts by Biswajit Swain</li>
+                    <li><strong>Registration Date:</strong> 20/01/2026</li>
+                    <li><strong>Enterprise Type:</strong> Micro Enterprise</li>
+                </ul>
+                
+                <h2>Our Mission</h2>
+                <p>To provide reliable, high-quality automotive parts that ensure vehicle safety, performance, and longevity while offering exceptional customer service and technical support.</p>
+                
+                <h2>Our Values</h2>
+                <ul>
+                    <li><strong>Quality:</strong> We source and supply only the highest quality components.</li>
+                    <li><strong>Reliability:</strong> Our products and services are dependable and trustworthy.</li>
+                    <li><strong>Customer Focus:</strong> We prioritize our customers' needs and satisfaction.</li>
+                    <li><strong>Expertise:</strong> We provide knowledgeable advice and technical support.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Page Content (Hidden by default) -->
+    <section id="services-page" class="page-section" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>We offer a comprehensive range of automotive parts and services to meet all your vehicle needs.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Engine Components</h3>
+                    <p>High-quality engine parts including pistons, cylinders, gaskets, and timing belts for optimal performance.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Braking Systems</h3>
+                    <p>Complete braking solutions including brake pads, discs, calipers, and hydraulic components for vehicle safety.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <h3>Suspension Parts</h3>
+                    <p>Shock absorbers, struts, control arms, and other suspension components for a smooth ride.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Electrical Components</h3>
+                    <p>Batteries, alternators, starters, wiring harnesses, and other electrical system parts.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-oil-can"></i>
+                    </div>
+                    <h3>Fluids & Lubricants</h3>
+                    <p>High-quality engine oils, transmission fluids, brake fluids, and lubricants for vehicle maintenance.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Technical Consultation</h3>
+                    <p>Expert advice on part selection, installation, and troubleshooting for your automotive needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page Content (Hidden by default) -->
+    <section id="contact-page" class="page-section" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us for all your automotive parts requirements. We're here to help!</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>Feel free to reach out to us through any of the following channels:</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Owner</h3>
+                            <p>Biswajit Swain</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>swainbiswajit886@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>6352977644</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Business Address</h3>
+                            <p>Based in Mumbai, Maharashtra<br>Service available across the region</p>
+                        </div>
+                    </div>
+                    
+                    <h3>Business Hours</h3>
+                    <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                    <p>Sunday: 10:00 AM - 2:00 PM</p>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Your Phone Number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" class="form-control" placeholder="Subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" placeholder="Your message..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy Page Content (Hidden by default) -->
+    <section id="privacy-page" class="page-section" style="display: none;">
+        <div class="container">
+            <div class="page-content">
+                <h1>Privacy Policy</h1>
+                <p><strong>Last Updated:</strong> January 20, 2026</p>
+                
+                <p>This Privacy Policy describes how AutoParts by Biswajit Swain ("we", "us", or "our") collects, uses, and shares your personal information when you use our website and services.</p>
+                
+                <h2>Information We Collect</h2>
+                <p>We may collect the following types of information:</p>
+                <ul>
+                    <li><strong>Personal Information:</strong> Name, email address, phone number, and other contact details you provide when contacting us.</li>
+                    <li><strong>Communication Data:</strong> Information you provide when communicating with us via email, phone, or contact forms.</li>
+                    <li><strong>Technical Data:</strong> IP address, browser type, device information, and usage data collected through cookies and similar technologies.</li>
+                </ul>
+                
+                <h2>How We Use Your Information</h2>
+                <p>We use the information we collect for the following purposes:</p>
+                <ul>
+                    <li>To respond to your inquiries and provide customer support</li>
+                    <li>To process and fulfill your orders for automotive parts</li>
+                    <li>To improve our website, products, and services</li>
+                    <li>To send you important updates about our business (with your consent)</li>
+                    <li>To comply with legal obligations</li>
+                </ul>
+                
+                <h2>Information Sharing and Disclosure</h2>
+                <p>We do not sell, trade, or rent your personal information to third parties. We may share your information only in the following circumstances:</p>
+                <ul>
+                    <li>With service providers who assist us in operating our business (e.g., hosting providers)</li>
+                    <li>When required by law or to protect our legal rights</li>
+                    <li>In connection with a business transfer, such as a merger or acquisition</li>
+                </ul>
+                
+                <h2>Data Security</h2>
+                <p>We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
+                
+                <h2>Your Rights</h2>
+                <p>Depending on your location, you may have the right to:</p>
+                <ul>
+                    <li>Access the personal information we hold about you</li>
+                    <li>Request correction of inaccurate information</li>
+                    <li>Request deletion of your personal information</li>
+                    <li>Object to or restrict certain processing activities</li>
+                    <li>Withdraw consent where processing is based on consent</li>
+                </ul>
+                
+                <h2>Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+                <p>Email: swainbiswajit886@gmail.com<br>Phone: 6352977644</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms & Conditions Page Content (Hidden by default) -->
+    <section id="terms-page" class="page-section" style="display: none;">
+        <div class="container">
+            <div class="page-content">
+                <h1>Terms and Conditions</h1>
+                <p><strong>Last Updated:</strong> January 20, 2026</p>
+                
+                <p>Welcome to AutoParts by Biswajit Swain. These Terms and Conditions govern your use of our website and services. By accessing or using our website, you agree to be bound by these Terms.</p>
+                
+                <h2>1. Business Information</h2>
+                <p><strong>Business Name:</strong> AutoParts by Biswajit Swain</p>
+                <p><strong>Owner:</strong> Biswajit Swain</p>
+                <p><strong>Contact Email:</strong> swainbiswajit886@gmail.com</p>
+                <p><strong>Contact Phone:</strong> 6352977644</p>
+                <p><strong>Udyam Registration:</strong> UDYAM-MH-19-0408912</p>
+                
+                <h2>2. Products and Services</h2>
+                <p>We sell automotive parts and provide related services. All products are described as accurately as possible. However, we cannot guarantee that product descriptions or other content on our website are error-free.</p>
+                
+                <h2>3. Pricing and Payment</h2>
+                <p>All prices are listed in Indian Rupees (₹) unless otherwise specified. Prices are subject to change without notice. Payment terms will be communicated at the time of purchase.</p>
+                
+                <h2>4. Order Acceptance and Cancellation</h2>
+                <p>We reserve the right to refuse or cancel any order for any reason, including limitations on quantities available, inaccuracies in product information, or problems identified by our credit and fraud avoidance department.</p>
+                
+                <h2>5. Shipping and Delivery</h2>
+                <p>Shipping costs and delivery times will be provided at checkout. We are not responsible for delays caused by shipping carriers or circumstances beyond our control.</p>
+                
+                <h2>6. Returns and Refunds</h2>
+                <p>Returns are accepted within 7 days of delivery for defective or incorrect items. Returned items must be in original condition with all packaging. Refunds will be processed within 14 business days of receiving the returned items.</p>
+                
+                <h2>7. Intellectual Property</h2>
+                <p>All content on this website, including text, graphics, logos, and images, is the property of AutoParts by Biswajit Swain and is protected by copyright and other intellectual property laws.</p>
+                
+                <h2>8. Limitation of Liability</h2>
+                <p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of our products or services.</p>
+                
+                <h2>9. Governing Law</h2>
+                <p>These Terms shall be governed by and construed in accordance with the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts in Mumbai, Maharashtra.</p>
+                
+                <h2>10. Changes to Terms</h2>
+                <p>We reserve the right to modify these Terms at any time. Changes will be effective immediately upon posting to our website. Your continued use of our website after changes constitutes acceptance of the modified Terms.</p>
+                
+                <h2>11. Contact Information</h2>
+                <p>For questions about these Terms and Conditions, please contact us:</p>
+                <p>Email: swainbiswajit886@gmail.com<br>Phone: 6352977644</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AutoParts</h3>
+                    <p>Your trusted source for high-quality automotive parts and components. Committed to excellence and customer satisfaction.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#" data-page="home">Home</a>
+                    <a href="#" data-page="about">About Us</a>
+                    <a href="#" data-page="services">Our Services</a>
+                    <a href="#" data-page="contact">Contact</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <a href="#" data-page="privacy">Privacy Policy</a>
+                    <a href="#" data-page="terms">Terms & Conditions</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-user" style="margin-right: 10px;"></i> Biswajit Swain</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> swainbiswajit886@gmail.com</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> 6352977644</p>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Mumbai, Maharashtra</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 AutoParts by Biswajit Swain. All rights reserved. | Udyam Registration: UDYAM-MH-19-0408912</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainMenu = document.getElementById('mainMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Page Navigation
+        const navLinks = document.querySelectorAll('nav a, .footer-column a, .btn[data-page]');
+        const pageSections = document.querySelectorAll('.page-section');
+        
+        function showPage(pageId) {
+            // Hide all pages
+            pageSections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId.replace('-page', '')) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Close mobile menu if open
+            if (mainMenu.classList.contains('active')) {
+                mainMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Add click event to all navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.getAttribute('data-page');
+                if (page) {
+                    showPage(page + '-page');
+                }
+            });
+        });
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                // In a real application, you would send this data to a server
+                // For this example, we'll just show an alert
+                alert(`Thank you ${name}! Your message has been received. We will respond to ${email} shortly.`);
+                
+                // Reset form
+                contactForm.reset();
+            });
+        }
+        
+        // Initialize with home page
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home-page');
+        });
+    </script>
+</body>
+</html>
